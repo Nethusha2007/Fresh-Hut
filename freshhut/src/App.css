@@ -1,0 +1,245 @@
+/* Define the Fresh Green (Super Matching Palette) */
+:root {
+  --brand-color-primary: #66BB6A; /* Fresh Light Green */
+  --brand-bg: #F9F9F9; /* Cleaner, almost white background */
+  --brand-light: #E8F5E9; /* Super matching, pale green highlight */
+  --brand-dark-hover: #388E3C; /* Darker green for hover states */
+  --text-dark: #333333;
+  /* Added for general dark text */
+  --text-muted: #6c757d;
+  /* Standard muted text */
+}
+
+/* Remapping old variable names to the new primary color for consistency */
+:root {
+  --brand-green: var(--brand-color-primary); 
+}
+
+body {
+  background-color: var(--brand-bg);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: var(--text-dark);
+}
+
+/* --- Custom Helpers --- */
+.text-brand {
+  color: var(--brand-green) !important;
+}
+
+.bg-brand {
+  background-color: var(--brand-green) !important;
+  color: white; 
+}
+
+.bg-brand-light {
+  background-color: var(--brand-light) !important; /* Uses the new light green */
+  color: var(--brand-green);
+}
+
+/* Star Icon Styling */
+.star-icon {
+  color: #ccc;
+}
+
+.star-icon.active {
+  color: var(--brand-green);
+}
+
+.star-icon.muted {
+  color: #ccc;
+}
+
+
+/* --- Layout and Sidebar Styling --- */
+
+.sidebar {
+  width: 80px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: white;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.nav-item {
+  font-size: 1.2rem;
+  color: #ccc;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 20px;
+}
+
+.nav-item.active {
+  background-color: var(--brand-green);
+  color: white; 
+  /* Updated shadow color to match the new green (RGB 102, 187, 106) */
+  box-shadow: 0 0 10px rgba(102, 187, 106, 0.6);
+}
+
+/* Main Content Area */
+.main-content {
+  margin-left: 80px;
+  /* Space for left sidebar */
+  margin-right: 280px;
+  /* Final reduced space for right sidebar */
+  padding: 30px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Right Sidebar Styling */
+.right-sidebar {
+  width: 280px;
+  /* Final reduced width */
+  height: 100vh;
+  position: fixed;
+  right: 0;
+  top: 0;
+  background: white;
+  z-index: 990;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NEW FILTER BUTTON STYLES (Rounded Pills) --- */
+.filter-button {
+  background-color: #f0f2f7;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.filter-button:hover {
+  background-color: #e5e8ed;
+}
+
+.filter-button.active {
+  background-color: var(--brand-green);
+  color: white; 
+  border-color: var(--brand-green);
+  /* Updated shadow color to match the new green (RGB 102, 187, 106) */
+  box-shadow: 0 4px 8px rgba(102, 187, 106, 0.8);
+}
+
+/* --- Component Specific Styling --- */
+
+/* ⚡ Professional Product Image Wrapper */
+.product-image-professional {
+  height: 160px;
+  /* Increased height for better display */
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f9f9f9;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image-professional img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* <-- CHANGED to contain */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* ⚡ Removed zoom on hover for contain, as it can look odd */
+/* .product-card:hover .product-image-professional img {
+      transform: scale(1.05); 
+} */
+
+
+/* Product Card - Base style for all content cards */
+.product-card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: white;
+  padding: 15px;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  /* Stronger hover shadow */
+}
+
+/* Custom Search Bar */
+.search-bar {
+  background: white;
+  border-radius: 15px;
+  border: none;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+/* The Banner */
+.promo-banner {
+  background-color: var(--brand-green);
+  border-radius: 25px;
+  color: white; 
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Custom Buttons (Green) */
+.btn-brand {
+  background-color: var(--brand-green);
+  color: white; 
+  border: none;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-weight: bold;
+}
+
+.btn-brand:hover {
+  /* Adjusted hover color to a darker, super matching green */
+  background-color: var(--brand-dark-hover);
+  color: white;
+}
+
+/* Add to Cart button on product card */
+.product-card .btn-add-to-cart {
+  background-color: var(--brand-green);
+  color: white; 
+  border: none;
+  border-radius: 50%;
+  /* Make it round */
+  width: 38px;
+  /* Fixed size */
+  height: 38px;
+  /* Fixed size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 5px rgba(102, 187, 106, 0.6); /* Updated shadow color */
+}
+
+.product-card .btn-add-to-cart:hover {
+  /* Adjusted hover color to a darker, super matching green */
+  background-color: var(--brand-dark-hover);
+  /* Darker green on hover */
+  transform: scale(1.1);
+  /* Slight enlarge on hover */
+}
